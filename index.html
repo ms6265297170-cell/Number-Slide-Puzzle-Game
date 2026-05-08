@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Sliding Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- WELCOME / LOADING SCREEN -->
+
+<div id="welcomePage" class="page active welcomePage">
+
+    <h1 class="welcomeText">WELCOME TO</h1>
+
+    <div class="gameCircle">
+        <h2>NUMBER</h2>
+        <h3>SLIDING</h3>
+        <h2>PUZZLE</h2>
+    </div>
+
+    <div class="loadingText">Loading Game...</div>
+
+    <!-- floating numbers -->
+    <div class="floatingNumbers">
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>5</span>
+        <span>6</span>
+        <span>7</span>
+        <span>8</span>
+        <span>9</span>
+    </div>
+
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+    <h1>🔢 Number Sliding Puzzle</h1>
+
+    <button onclick="askName(3)">Easy (3×3)</button>
+    <button onclick="askName(4)">Medium (4×4)</button>
+    <button onclick="askName(5)">Hard (5×5)</button>
+
+    <h2>Leaderboard</h2>
+    <ol id="leaderboard"></ol>
+    <button onclick="clearLeaderboard()">Clear Leaderboard</button>
+</div>
+
+<!-- GAME -->
+<div id="game" class="page">
+
+    <div class="top">
+        Moves: <span id="moves">0</span>
+        Time: <span id="time">0</span>s
+        <button onclick="goHome()">Exit</button>
+    </div>
+
+    <div id="board" class="board"></div>
+</div>
+
+<!-- WIN POPUP -->
+<div id="popup" class="popup hidden">
+    <div class="box">
+        <h2>Level Complete!</h2>
+        <button onclick="nextLevel()">Next</button>
+        <button onclick="restart()">Retry</button>
+        <button onclick="goHome()">Exit</button>
+    </div>
+</div>
+
+<!-- NAME POPUP -->
+<div id="namePopup" class="popup hidden">
+    <div class="box">
+        <h2>Enter Your Name</h2>
+        <input id="playerName" placeholder="Your name" />
+        <br><br>
+        <button onclick="confirmName()">Start</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
